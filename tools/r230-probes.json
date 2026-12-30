@@ -1,0 +1,337 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "1,500.00",
+      null
+    ],
+    "min": "0",
+    "max": "50000000",
+    "extra": [
+      [
+        "1500.00",
+        150000
+      ],
+      [
+        "7116.72",
+        711672
+      ],
+      [
+        "500000.00",
+        50000000
+      ],
+      [
+        "-10.00",
+        null
+      ],
+      [
+        "12.345",
+        null
+      ]
+    ],
+    "basis": "SE-LAKEMEDEL-AMOUNT: Strict SEK öre parser (2 decimals, ungrouped, unsigned, 0..500,000.00)"
+  },
+  "fields": {
+    "patientCategoryEnumField": {
+      "field": "patientCategory",
+      "outputId": "thisPurchaseEligiblePayOre",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "child_under_18",
+        0
+      ],
+      "cases": [
+        [
+          "senior",
+          null
+        ],
+        [
+          "",
+          null
+        ]
+      ],
+      "basis": "Lag (2002:160) 5 § & 19 §: patient/item category enum (adult | child_under_18 | contraceptive_under_21 | free_consumables_18_3)"
+    },
+    "priorEligibleGrossField": {
+      "field": "priorEligibleGrossSek",
+      "outputId": "priorPatientPayOre",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "1500.00",
+        150000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "500000.01",
+          null
+        ],
+        [
+          "1,500.00",
+          null
+        ]
+      ],
+      "basis": "Lag (2002:160) 5 § st. 2: Prior eligible benefit-list gross spend in 12-month period (0.00..500,000.00 SEK)"
+    },
+    "currentEligibleGrossField": {
+      "field": "currentEligibleGrossSek",
+      "outputId": "thisPurchaseEligiblePayOre",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "1500.00",
+        125000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-0.01",
+          null
+        ],
+        [
+          "500000.01",
+          null
+        ],
+        [
+          "1500.123",
+          null
+        ]
+      ],
+      "basis": "Lag (2002:160) 5 § st. 2: Current purchase eligible benefit-list gross price (0.00..500,000.00 SEK)"
+    },
+    "declinedGenericDiffField": {
+      "field": "declinedGenericDiffSek",
+      "outputId": "totalOutOfPocketThisPurchaseOre",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "145.50",
+        139550
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-5.00",
+          null
+        ],
+        [
+          "100000.01",
+          null
+        ]
+      ],
+      "basis": "Lag (2002:160) 21 § st. 3 p. 3: Voluntary generic substitution refusal difference (mellanskillnad) excluded from cap (0.00..100,000.00 SEK)"
+    },
+    "nonBenefitDrugField": {
+      "field": "nonBenefitDrugSek",
+      "outputId": "totalOutOfPocketThisPurchaseOre",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "320.00",
+        157000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "100000.01",
+          null
+        ]
+      ],
+      "basis": "Lag (2002:160) 15 § & 21 § st. 4: Non-benefit drug or 3rd interchangeable generic paid 100% out-of-pocket (0.00..100,000.00 SEK)"
+    }
+  },
+  "boundaries": {
+    "band1To2ThresholdBoundary": {
+      "field": "currentEligibleGrossSek",
+      "outputId": "activeBand",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "2000.00"
+        },
+        1
+      ],
+      "at": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "2000.01"
+        },
+        1
+      ],
+      "after": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "2000.02"
+        },
+        2
+      ],
+      "basis": "Lag (2002:160) 5 § st. 4: T1 = 0.52632 × 3,800 = SEK 2,000.016 (0% -> 25% subsidy band transition)"
+    },
+    "band2To3ThresholdBoundary": {
+      "field": "currentEligibleGrossSek",
+      "outputId": "activeBand",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "3586.54"
+        },
+        2
+      ],
+      "at": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "3586.55"
+        },
+        2
+      ],
+      "after": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "3586.56"
+        },
+        3
+      ],
+      "basis": "Lag (2002:160) 5 § st. 4 p. 1-2: T2 = 0.94383 × 3,800 = SEK 3,586.554 (25% -> 75% subsidy band transition)"
+    },
+    "band3To4ThresholdBoundary": {
+      "field": "currentEligibleGrossSek",
+      "outputId": "activeBand",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "5300.30"
+        },
+        3
+      ],
+      "at": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "5300.31"
+        },
+        3
+      ],
+      "after": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "5300.32"
+        },
+        4
+      ],
+      "basis": "Lag (2002:160) 5 § st. 4 p. 2-3: T3 = 1.39482 × 3,800 = SEK 5,300.316 (75% -> 90% subsidy band transition)"
+    },
+    "roundedCapVsStrictFrikortBoundary": {
+      "field": "currentEligibleGrossSek",
+      "outputId": "newPatientPayOre",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "7116.66"
+        },
+        379999
+      ],
+      "at": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "7116.67"
+        },
+        380000
+      ],
+      "after": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "7116.72"
+        },
+        380000
+      ],
+      "basis": "Lag (2002:160) 5 § st. 5: Strict Frikort T4 = 1.87282 × 3,800 = SEK 7,116.716 (7,116.66 -> 3,799.99; 7,116.67 -> 3,800.00 roundedCap; 7,116.72 -> strict Frikort)"
+    },
+    "frikortRemainingGrossZeroBoundary": {
+      "field": "currentEligibleGrossSek",
+      "outputId": "remainingGrossToFrikortOre",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "7116.71"
+        },
+        1
+      ],
+      "at": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "7116.72"
+        },
+        0
+      ],
+      "after": [
+        {
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "7116.73"
+        },
+        0
+      ],
+      "basis": "Lag (2002:160) 5 § st. 5: Remaining gross to Frikort drops to 0.00 at 7,116.72 SEK (7,116.71 -> 0.01, 7,116.72 -> 0.00, 7,116.73 -> 0.00)"
+    },
+    "exemptChild19PreservesStaircaseBoundary": {
+      "field": "declinedGenericDiffSek",
+      "outputId": "totalOutOfPocketThisPurchaseOre",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        {
+          "patientCategory": "child_under_18",
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "1850.00",
+          "declinedGenericDiffSek": "0.00"
+        },
+        0
+      ],
+      "at": [
+        {
+          "patientCategory": "child_under_18",
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "1850.00",
+          "declinedGenericDiffSek": "85.00"
+        },
+        8500
+      ],
+      "after": [
+        {
+          "patientCategory": "child_under_18",
+          "priorEligibleGrossSek": "0.00",
+          "currentEligibleGrossSek": "1850.00",
+          "declinedGenericDiffSek": "100.00"
+        },
+        10000
+      ],
+      "basis": "Lag (2002:160) 19 § st. 1 & 5 § st. 6: Child <18 pays SEK 0 on eligible items while declinedGenericDiff still charged out-of-pocket"
+    }
+  }
+}

@@ -1,0 +1,1805 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "se-lakemedel",
+  "cases": [
+    {
+      "id": "SE-01",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Case 1: Adult Band 1 first purchase SEK 1,250.00 (0% subsidy)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "1250.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "125000",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "125000",
+        "thisPurchaseEligiblePayOre": "125000",
+        "thisPurchaseSubsidyOre": "0",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "125000",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "255000",
+        "remainingGrossToFrikortOre": "586672",
+        "activeBand": "1",
+        "activeSubsidyPct": "0"
+      }
+    },
+    {
+      "id": "SE-02",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Case 2: Adult spanning Band 1 -> Band 2 (1,500 + 1,500 = 3,000)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "1500.00",
+        "currentEligibleGrossSek": "1500.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "150000",
+        "newEligibleGrossOre": "300000",
+        "priorPatientPayOre": "150000",
+        "newPatientPayOre": "275000",
+        "thisPurchaseEligiblePayOre": "125000",
+        "thisPurchaseSubsidyOre": "25000",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "125000",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "105000",
+        "remainingGrossToFrikortOre": "411672",
+        "activeBand": "2",
+        "activeSubsidyPct": "25"
+      }
+    },
+    {
+      "id": "SE-03",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Case 3: Adult spanning Band 2 -> Band 3 (3,000 + 1,500 = 4,500)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "3000.00",
+        "currentEligibleGrossSek": "1500.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "300000",
+        "newEligibleGrossOre": "450000",
+        "priorPatientPayOre": "275000",
+        "newPatientPayOre": "341828",
+        "thisPurchaseEligiblePayOre": "66828",
+        "thisPurchaseSubsidyOre": "83172",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "66828",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "38172",
+        "remainingGrossToFrikortOre": "261672",
+        "activeBand": "3",
+        "activeSubsidyPct": "75"
+      }
+    },
+    {
+      "id": "SE-04",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Case 4: Adult spanning Band 3 -> Band 4 (4,500 + 1,500 = 6,000)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "4500.00",
+        "currentEligibleGrossSek": "1500.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "450000",
+        "newEligibleGrossOre": "600000",
+        "priorPatientPayOre": "341828",
+        "newPatientPayOre": "368833",
+        "thisPurchaseEligiblePayOre": "27005",
+        "thisPurchaseSubsidyOre": "122995",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "27005",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "11167",
+        "remainingGrossToFrikortOre": "111672",
+        "activeBand": "4",
+        "activeSubsidyPct": "90"
+      }
+    },
+    {
+      "id": "SE-05",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Case 5: Adult crossing Frikort ceiling T4 (6,000 + 2,000 = 8,000)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "6000.00",
+        "currentEligibleGrossSek": "2000.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "600000",
+        "newEligibleGrossOre": "800000",
+        "priorPatientPayOre": "368833",
+        "newPatientPayOre": "380000",
+        "thisPurchaseEligiblePayOre": "11167",
+        "thisPurchaseSubsidyOre": "188833",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "11167",
+        "frikortReached": true,
+        "roundedCapReached": true,
+        "remainingPatientToFrikortOre": "0",
+        "remainingGrossToFrikortOre": "0",
+        "activeBand": "5",
+        "activeSubsidyPct": "100"
+      }
+    },
+    {
+      "id": "SE-06",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Case 6: Adult already on Frikort + declined generic diff 145.50 + non-benefit 320.00"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "7500.00",
+        "currentEligibleGrossSek": "900.00",
+        "declinedGenericDiffSek": "145.50",
+        "nonBenefitDrugSek": "320.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "750000",
+        "newEligibleGrossOre": "840000",
+        "priorPatientPayOre": "380000",
+        "newPatientPayOre": "380000",
+        "thisPurchaseEligiblePayOre": "0",
+        "thisPurchaseSubsidyOre": "90000",
+        "declinedGenericDiffOre": "14550",
+        "nonBenefitDrugOre": "32000",
+        "totalOutOfPocketThisPurchaseOre": "46550",
+        "frikortReached": true,
+        "roundedCapReached": true,
+        "remainingPatientToFrikortOre": "0",
+        "remainingGrossToFrikortOre": "0",
+        "activeBand": "5",
+        "activeSubsidyPct": "100"
+      }
+    },
+    {
+      "id": "SE-07",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Case 7: Child <18 free under 19 § with voluntary declined generic diff 85.00"
+      ],
+      "input": {
+        "patientCategory": "child_under_18",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "1850.00",
+        "declinedGenericDiffSek": "85.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": true,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "0",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "0",
+        "thisPurchaseEligiblePayOre": "0",
+        "thisPurchaseSubsidyOre": "185000",
+        "declinedGenericDiffOre": "8500",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "8500",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "380000",
+        "remainingGrossToFrikortOre": "711672",
+        "activeBand": "1",
+        "activeSubsidyPct": "0"
+      }
+    },
+    {
+      "id": "SE-08",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Case 8A: Contraceptives <21 free under 18 § 1 + 19 § st. 2 preserving prior progress"
+      ],
+      "input": {
+        "patientCategory": "contraceptive_under_21",
+        "priorEligibleGrossSek": "1000.00",
+        "currentEligibleGrossSek": "420.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": true,
+        "priorEligibleGrossOre": "100000",
+        "newEligibleGrossOre": "100000",
+        "priorPatientPayOre": "100000",
+        "newPatientPayOre": "100000",
+        "thisPurchaseEligiblePayOre": "0",
+        "thisPurchaseSubsidyOre": "42000",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "0",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "280000",
+        "remainingGrossToFrikortOre": "611672",
+        "activeBand": "1",
+        "activeSubsidyPct": "0"
+      }
+    },
+    {
+      "id": "SE-09",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Case 8B: Delivery/monitoring consumables 18 § 3 free under 19 § st. 3 preserving prior progress"
+      ],
+      "input": {
+        "patientCategory": "free_consumables_18_3",
+        "priorEligibleGrossSek": "2500.00",
+        "currentEligibleGrossSek": "680.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": true,
+        "priorEligibleGrossOre": "250000",
+        "newEligibleGrossOre": "250000",
+        "priorPatientPayOre": "237500",
+        "newPatientPayOre": "237500",
+        "thisPurchaseEligiblePayOre": "0",
+        "thisPurchaseSubsidyOre": "68000",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "0",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "142500",
+        "remainingGrossToFrikortOre": "461672",
+        "activeBand": "2",
+        "activeSubsidyPct": "25"
+      }
+    },
+    {
+      "id": "SE-10",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Case 9A: Single large first purchase SEK 10,000.00 spanning all 4 bands to exact SEK 3,800.00"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "10000.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "1000000",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "380000",
+        "thisPurchaseEligiblePayOre": "380000",
+        "thisPurchaseSubsidyOre": "620000",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "380000",
+        "frikortReached": true,
+        "roundedCapReached": true,
+        "remainingPatientToFrikortOre": "0",
+        "remainingGrossToFrikortOre": "0",
+        "activeBand": "5",
+        "activeSubsidyPct": "100"
+      }
+    },
+    {
+      "id": "SE-11",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Boundary P1-01a: Exact gross SEK 7,116.66 -> 3,799.99 (frikort=false, roundedCap=false, Band 4)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "7116.66",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "711666",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "379999",
+        "thisPurchaseEligiblePayOre": "379999",
+        "thisPurchaseSubsidyOre": "331667",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "379999",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "1",
+        "remainingGrossToFrikortOre": "6",
+        "activeBand": "4",
+        "activeSubsidyPct": "90"
+      }
+    },
+    {
+      "id": "SE-12",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Boundary P1-01b: Exact gross SEK 7,116.67 -> 3,800.00 (frikort=false, roundedCap=true, remGross=0.05, Band 4)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "7116.67",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "711667",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "380000",
+        "thisPurchaseEligiblePayOre": "380000",
+        "thisPurchaseSubsidyOre": "331667",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "380000",
+        "frikortReached": false,
+        "roundedCapReached": true,
+        "remainingPatientToFrikortOre": "0",
+        "remainingGrossToFrikortOre": "5",
+        "activeBand": "4",
+        "activeSubsidyPct": "90"
+      }
+    },
+    {
+      "id": "SE-13",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Boundary P1-01c: Exact gross SEK 7,116.71 -> 3,800.00 (frikort=false, roundedCap=true, remGross=0.01, Band 4)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "7116.71",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "711671",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "380000",
+        "thisPurchaseEligiblePayOre": "380000",
+        "thisPurchaseSubsidyOre": "331671",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "380000",
+        "frikortReached": false,
+        "roundedCapReached": true,
+        "remainingPatientToFrikortOre": "0",
+        "remainingGrossToFrikortOre": "1",
+        "activeBand": "4",
+        "activeSubsidyPct": "90"
+      }
+    },
+    {
+      "id": "SE-14",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Boundary P1-01d: Exact gross SEK 7,116.72 (> T4 = 7,116.716) -> 3,800.00 (frikort=true, remGross=0.00, Band 5)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "7116.72",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "711672",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "380000",
+        "thisPurchaseEligiblePayOre": "380000",
+        "thisPurchaseSubsidyOre": "331672",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "380000",
+        "frikortReached": true,
+        "roundedCapReached": true,
+        "remainingPatientToFrikortOre": "0",
+        "remainingGrossToFrikortOre": "0",
+        "activeBand": "5",
+        "activeSubsidyPct": "100"
+      }
+    },
+    {
+      "id": "SE-15",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Boundary T1 below: SEK 2,000.01 (<= T1 = 2,000.016, Band 1, 0% subsidy)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "2000.01",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "200001",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "200001",
+        "thisPurchaseEligiblePayOre": "200001",
+        "thisPurchaseSubsidyOre": "0",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "200001",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "179999",
+        "remainingGrossToFrikortOre": "511671",
+        "activeBand": "1",
+        "activeSubsidyPct": "0"
+      }
+    },
+    {
+      "id": "SE-16",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Boundary T1 above: SEK 2,000.02 (> T1 = 2,000.016, Band 2, 25% subsidy)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "2000.02",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "200002",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "200002",
+        "thisPurchaseEligiblePayOre": "200002",
+        "thisPurchaseSubsidyOre": "0",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "200002",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "179998",
+        "remainingGrossToFrikortOre": "511670",
+        "activeBand": "2",
+        "activeSubsidyPct": "25"
+      }
+    },
+    {
+      "id": "SE-17",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Boundary T2 below: SEK 3,586.55 (<= T2 = 3,586.554, Band 2, 25% subsidy)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "3586.55",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "358655",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "318992",
+        "thisPurchaseEligiblePayOre": "318992",
+        "thisPurchaseSubsidyOre": "39663",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "318992",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "61008",
+        "remainingGrossToFrikortOre": "353017",
+        "activeBand": "2",
+        "activeSubsidyPct": "25"
+      }
+    },
+    {
+      "id": "SE-18",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Boundary T2 above: SEK 3,586.56 (> T2 = 3,586.554, Band 3, 75% subsidy)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "3586.56",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "358656",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "318992",
+        "thisPurchaseEligiblePayOre": "318992",
+        "thisPurchaseSubsidyOre": "39664",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "318992",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "61008",
+        "remainingGrossToFrikortOre": "353016",
+        "activeBand": "3",
+        "activeSubsidyPct": "75"
+      }
+    },
+    {
+      "id": "SE-19",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Boundary T3 below: SEK 5,300.31 (<= T3 = 5,300.316, Band 3, 75% subsidy)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "5300.31",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "530031",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "361836",
+        "thisPurchaseEligiblePayOre": "361836",
+        "thisPurchaseSubsidyOre": "168195",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "361836",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "18164",
+        "remainingGrossToFrikortOre": "181641",
+        "activeBand": "3",
+        "activeSubsidyPct": "75"
+      }
+    },
+    {
+      "id": "SE-20",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Boundary T3 above: SEK 5,300.32 (> T3 = 5,300.316, Band 4, 90% subsidy)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "5300.32",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "530032",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "361836",
+        "thisPurchaseEligiblePayOre": "361836",
+        "thisPurchaseSubsidyOre": "168196",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "361836",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "18164",
+        "remainingGrossToFrikortOre": "181640",
+        "activeBand": "4",
+        "activeSubsidyPct": "90"
+      }
+    },
+    {
+      "id": "SE-21",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Zero purchase on empty period (all zeros)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "0.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "0",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "0",
+        "thisPurchaseEligiblePayOre": "0",
+        "thisPurchaseSubsidyOre": "0",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "0",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "380000",
+        "remainingGrossToFrikortOre": "711672",
+        "activeBand": "1",
+        "activeSubsidyPct": "0"
+      }
+    },
+    {
+      "id": "SE-22",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Non-benefit drug only (SEK 450.00) with zero eligible spend"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "0.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "450.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "0",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "0",
+        "thisPurchaseEligiblePayOre": "0",
+        "thisPurchaseSubsidyOre": "0",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "45000",
+        "totalOutOfPocketThisPurchaseOre": "45000",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "380000",
+        "remainingGrossToFrikortOre": "711672",
+        "activeBand": "1",
+        "activeSubsidyPct": "0"
+      }
+    },
+    {
+      "id": "SE-23",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Adult Band 1 purchase with declined generic diff (400 eligible + 55.25 diff)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "500.00",
+        "currentEligibleGrossSek": "400.00",
+        "declinedGenericDiffSek": "55.25",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "50000",
+        "newEligibleGrossOre": "90000",
+        "priorPatientPayOre": "50000",
+        "newPatientPayOre": "90000",
+        "thisPurchaseEligiblePayOre": "40000",
+        "thisPurchaseSubsidyOre": "0",
+        "declinedGenericDiffOre": "5525",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "45525",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "290000",
+        "remainingGrossToFrikortOre": "621672",
+        "activeBand": "1",
+        "activeSubsidyPct": "0"
+      }
+    },
+    {
+      "id": "SE-24",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Adult pure Band 2 purchase (2,200 + 800 = 3,000, exact 75% patient = 600.00)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "2200.00",
+        "currentEligibleGrossSek": "800.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "220000",
+        "newEligibleGrossOre": "300000",
+        "priorPatientPayOre": "215000",
+        "newPatientPayOre": "275000",
+        "thisPurchaseEligiblePayOre": "60000",
+        "thisPurchaseSubsidyOre": "20000",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "60000",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "105000",
+        "remainingGrossToFrikortOre": "411672",
+        "activeBand": "2",
+        "activeSubsidyPct": "25"
+      }
+    },
+    {
+      "id": "SE-25",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Adult pure Band 3 purchase (3,800 + 1,000 = 4,800, exact 25% patient = 250.00)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "3800.00",
+        "currentEligibleGrossSek": "1000.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "380000",
+        "newEligibleGrossOre": "480000",
+        "priorPatientPayOre": "324328",
+        "newPatientPayOre": "349328",
+        "thisPurchaseEligiblePayOre": "25000",
+        "thisPurchaseSubsidyOre": "75000",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "25000",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "30672",
+        "remainingGrossToFrikortOre": "231672",
+        "activeBand": "3",
+        "activeSubsidyPct": "75"
+      }
+    },
+    {
+      "id": "SE-26",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Adult pure Band 4 purchase (5,500 + 1,000 = 6,500, exact 10% patient = 100.00)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "5500.00",
+        "currentEligibleGrossSek": "1000.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "550000",
+        "newEligibleGrossOre": "650000",
+        "priorPatientPayOre": "363833",
+        "newPatientPayOre": "373833",
+        "thisPurchaseEligiblePayOre": "10000",
+        "thisPurchaseSubsidyOre": "90000",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "10000",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "6167",
+        "remainingGrossToFrikortOre": "61672",
+        "activeBand": "4",
+        "activeSubsidyPct": "90"
+      }
+    },
+    {
+      "id": "SE-27",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Adult stoma supplies 18 § 2 (adult staircase applies: 1,800 + 1,200 = 3,000)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "1800.00",
+        "currentEligibleGrossSek": "1200.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "180000",
+        "newEligibleGrossOre": "300000",
+        "priorPatientPayOre": "180000",
+        "newPatientPayOre": "275000",
+        "thisPurchaseEligiblePayOre": "95000",
+        "thisPurchaseSubsidyOre": "25000",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "95000",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "105000",
+        "remainingGrossToFrikortOre": "411672",
+        "activeBand": "2",
+        "activeSubsidyPct": "25"
+      }
+    },
+    {
+      "id": "SE-28",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Child <18 pure free benefit-list purchase (SEK 1,850.00 -> SEK 0.00)"
+      ],
+      "input": {
+        "patientCategory": "child_under_18",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "1850.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": true,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "0",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "0",
+        "thisPurchaseEligiblePayOre": "0",
+        "thisPurchaseSubsidyOre": "185000",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "0",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "380000",
+        "remainingGrossToFrikortOre": "711672",
+        "activeBand": "1",
+        "activeSubsidyPct": "0"
+      }
+    },
+    {
+      "id": "SE-29",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Child <18 with non-benefit drug (1,000 eligible free + 299.00 non-benefit)"
+      ],
+      "input": {
+        "patientCategory": "child_under_18",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "1000.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "299.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": true,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "0",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "0",
+        "thisPurchaseEligiblePayOre": "0",
+        "thisPurchaseSubsidyOre": "100000",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "29900",
+        "totalOutOfPocketThisPurchaseOre": "29900",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "380000",
+        "remainingGrossToFrikortOre": "711672",
+        "activeBand": "1",
+        "activeSubsidyPct": "0"
+      }
+    },
+    {
+      "id": "SE-30",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Contraceptive <21 with voluntary declined generic diff (350 eligible free + 42.50 diff)"
+      ],
+      "input": {
+        "patientCategory": "contraceptive_under_21",
+        "priorEligibleGrossSek": "0.00",
+        "currentEligibleGrossSek": "350.00",
+        "declinedGenericDiffSek": "42.50",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": true,
+        "priorEligibleGrossOre": "0",
+        "newEligibleGrossOre": "0",
+        "priorPatientPayOre": "0",
+        "newPatientPayOre": "0",
+        "thisPurchaseEligiblePayOre": "0",
+        "thisPurchaseSubsidyOre": "35000",
+        "declinedGenericDiffOre": "4250",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "4250",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "380000",
+        "remainingGrossToFrikortOre": "711672",
+        "activeBand": "1",
+        "activeSubsidyPct": "0"
+      }
+    },
+    {
+      "id": "SE-31",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Adult already on Frikort with SEK 25,000 biologic refill -> SEK 0.00 patient pay"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "7116.72",
+        "currentEligibleGrossSek": "25000.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "711672",
+        "newEligibleGrossOre": "3211672",
+        "priorPatientPayOre": "380000",
+        "newPatientPayOre": "380000",
+        "thisPurchaseEligiblePayOre": "0",
+        "thisPurchaseSubsidyOre": "2500000",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "0",
+        "frikortReached": true,
+        "roundedCapReached": true,
+        "remainingPatientToFrikortOre": "0",
+        "remainingGrossToFrikortOre": "0",
+        "activeBand": "5",
+        "activeSubsidyPct": "100"
+      }
+    },
+    {
+      "id": "SE-32",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Adult incremental step from 7,116.67 (roundedCap) to 7,116.72 (strict Frikort): 0.00 extra pay"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "7116.67",
+        "currentEligibleGrossSek": "0.05",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "711667",
+        "newEligibleGrossOre": "711672",
+        "priorPatientPayOre": "380000",
+        "newPatientPayOre": "380000",
+        "thisPurchaseEligiblePayOre": "0",
+        "thisPurchaseSubsidyOre": "5",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "0",
+        "frikortReached": true,
+        "roundedCapReached": true,
+        "remainingPatientToFrikortOre": "0",
+        "remainingGrossToFrikortOre": "0",
+        "activeBand": "5",
+        "activeSubsidyPct": "100"
+      }
+    },
+    {
+      "id": "SE-33",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Effective window start date 2026-01-01 (Band 1 -> Band 2)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "1500.00",
+        "currentEligibleGrossSek": "1500.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "150000",
+        "newEligibleGrossOre": "300000",
+        "priorPatientPayOre": "150000",
+        "newPatientPayOre": "275000",
+        "thisPurchaseEligiblePayOre": "125000",
+        "thisPurchaseSubsidyOre": "25000",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "125000",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "105000",
+        "remainingGrossToFrikortOre": "411672",
+        "activeBand": "2",
+        "activeSubsidyPct": "25"
+      }
+    },
+    {
+      "id": "SE-34",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "se-lakemedel-hogkostnadsskydd-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "SFS-2002-160-5",
+        "SFS-2025-578",
+        "SFS-2025-872",
+        "SFS-2002-160-19",
+        "SFS-2002-160-21"
+      ],
+      "derivation": [
+        "Effective window end date 2026-12-31 (Band 3 -> Band 4)"
+      ],
+      "input": {
+        "patientCategory": "adult",
+        "priorEligibleGrossSek": "4500.00",
+        "currentEligibleGrossSek": "1500.00",
+        "declinedGenericDiffSek": "0.00",
+        "nonBenefitDrugSek": "0.00"
+      },
+      "expected": {
+        "kostnadstakOre": "380000",
+        "isExemptCategory": false,
+        "priorEligibleGrossOre": "450000",
+        "newEligibleGrossOre": "600000",
+        "priorPatientPayOre": "341828",
+        "newPatientPayOre": "368833",
+        "thisPurchaseEligiblePayOre": "27005",
+        "thisPurchaseSubsidyOre": "122995",
+        "declinedGenericDiffOre": "0",
+        "nonBenefitDrugOre": "0",
+        "totalOutOfPocketThisPurchaseOre": "27005",
+        "frikortReached": false,
+        "roundedCapReached": false,
+        "remainingPatientToFrikortOre": "11167",
+        "remainingGrossToFrikortOre": "111672",
+        "activeBand": "4",
+        "activeSubsidyPct": "90"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,500.00",
+        null
+      ],
+      "min": "0",
+      "max": "50000000",
+      "extra": [
+        [
+          "1500.00",
+          150000
+        ],
+        [
+          "7116.72",
+          711672
+        ],
+        [
+          "500000.00",
+          50000000
+        ],
+        [
+          "-10.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "SE-LAKEMEDEL-AMOUNT: Strict SEK öre parser (2 decimals, ungrouped, unsigned, 0..500,000.00)"
+    },
+    "fields": {
+      "patientCategoryEnumField": {
+        "field": "patientCategory",
+        "outputId": "thisPurchaseEligiblePayOre",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "child_under_18",
+          0
+        ],
+        "cases": [
+          [
+            "senior",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "Lag (2002:160) 5 § & 19 §: patient/item category enum (adult | child_under_18 | contraceptive_under_21 | free_consumables_18_3)"
+      },
+      "priorEligibleGrossField": {
+        "field": "priorEligibleGrossSek",
+        "outputId": "priorPatientPayOre",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1500.00",
+          150000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ],
+          [
+            "1,500.00",
+            null
+          ]
+        ],
+        "basis": "Lag (2002:160) 5 § st. 2: Prior eligible benefit-list gross spend in 12-month period (0.00..500,000.00 SEK)"
+      },
+      "currentEligibleGrossField": {
+        "field": "currentEligibleGrossSek",
+        "outputId": "thisPurchaseEligiblePayOre",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1500.00",
+          125000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.01",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ],
+          [
+            "1500.123",
+            null
+          ]
+        ],
+        "basis": "Lag (2002:160) 5 § st. 2: Current purchase eligible benefit-list gross price (0.00..500,000.00 SEK)"
+      },
+      "declinedGenericDiffField": {
+        "field": "declinedGenericDiffSek",
+        "outputId": "totalOutOfPocketThisPurchaseOre",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "145.50",
+          139550
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5.00",
+            null
+          ],
+          [
+            "100000.01",
+            null
+          ]
+        ],
+        "basis": "Lag (2002:160) 21 § st. 3 p. 3: Voluntary generic substitution refusal difference (mellanskillnad) excluded from cap (0.00..100,000.00 SEK)"
+      },
+      "nonBenefitDrugField": {
+        "field": "nonBenefitDrugSek",
+        "outputId": "totalOutOfPocketThisPurchaseOre",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "320.00",
+          157000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "100000.01",
+            null
+          ]
+        ],
+        "basis": "Lag (2002:160) 15 § & 21 § st. 4: Non-benefit drug or 3rd interchangeable generic paid 100% out-of-pocket (0.00..100,000.00 SEK)"
+      }
+    },
+    "boundaries": {
+      "band1To2ThresholdBoundary": {
+        "field": "currentEligibleGrossSek",
+        "outputId": "activeBand",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "2000.00"
+          },
+          1
+        ],
+        "at": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "2000.01"
+          },
+          1
+        ],
+        "after": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "2000.02"
+          },
+          2
+        ],
+        "basis": "Lag (2002:160) 5 § st. 4: T1 = 0.52632 × 3,800 = SEK 2,000.016 (0% -> 25% subsidy band transition)"
+      },
+      "band2To3ThresholdBoundary": {
+        "field": "currentEligibleGrossSek",
+        "outputId": "activeBand",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "3586.54"
+          },
+          2
+        ],
+        "at": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "3586.55"
+          },
+          2
+        ],
+        "after": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "3586.56"
+          },
+          3
+        ],
+        "basis": "Lag (2002:160) 5 § st. 4 p. 1-2: T2 = 0.94383 × 3,800 = SEK 3,586.554 (25% -> 75% subsidy band transition)"
+      },
+      "band3To4ThresholdBoundary": {
+        "field": "currentEligibleGrossSek",
+        "outputId": "activeBand",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "5300.30"
+          },
+          3
+        ],
+        "at": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "5300.31"
+          },
+          3
+        ],
+        "after": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "5300.32"
+          },
+          4
+        ],
+        "basis": "Lag (2002:160) 5 § st. 4 p. 2-3: T3 = 1.39482 × 3,800 = SEK 5,300.316 (75% -> 90% subsidy band transition)"
+      },
+      "roundedCapVsStrictFrikortBoundary": {
+        "field": "currentEligibleGrossSek",
+        "outputId": "newPatientPayOre",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "7116.66"
+          },
+          379999
+        ],
+        "at": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "7116.67"
+          },
+          380000
+        ],
+        "after": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "7116.72"
+          },
+          380000
+        ],
+        "basis": "Lag (2002:160) 5 § st. 5: Strict Frikort T4 = 1.87282 × 3,800 = SEK 7,116.716 (7,116.66 -> 3,799.99; 7,116.67 -> 3,800.00 roundedCap; 7,116.72 -> strict Frikort)"
+      },
+      "frikortRemainingGrossZeroBoundary": {
+        "field": "currentEligibleGrossSek",
+        "outputId": "remainingGrossToFrikortOre",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "7116.71"
+          },
+          1
+        ],
+        "at": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "7116.72"
+          },
+          0
+        ],
+        "after": [
+          {
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "7116.73"
+          },
+          0
+        ],
+        "basis": "Lag (2002:160) 5 § st. 5: Remaining gross to Frikort drops to 0.00 at 7,116.72 SEK (7,116.71 -> 0.01, 7,116.72 -> 0.00, 7,116.73 -> 0.00)"
+      },
+      "exemptChild19PreservesStaircaseBoundary": {
+        "field": "declinedGenericDiffSek",
+        "outputId": "totalOutOfPocketThisPurchaseOre",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "patientCategory": "child_under_18",
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "1850.00",
+            "declinedGenericDiffSek": "0.00"
+          },
+          0
+        ],
+        "at": [
+          {
+            "patientCategory": "child_under_18",
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "1850.00",
+            "declinedGenericDiffSek": "85.00"
+          },
+          8500
+        ],
+        "after": [
+          {
+            "patientCategory": "child_under_18",
+            "priorEligibleGrossSek": "0.00",
+            "currentEligibleGrossSek": "1850.00",
+            "declinedGenericDiffSek": "100.00"
+          },
+          10000
+        ],
+        "basis": "Lag (2002:160) 19 § st. 1 & 5 § st. 6: Child <18 pays SEK 0 on eligible items while declinedGenericDiff still charged out-of-pocket"
+      }
+    }
+  }
+}

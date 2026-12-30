@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="sv" data-region="SE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Högkostnadsskydd för läkemedel 2026 (Lag 2002:160 5 § / Lag 2025:578): 3 800 kr tak, högkostnadstrappa (0 % / 25 % / 75 % / 90 % / 100 % rabatt), 12-månadersperiod, barn under 18 år gratis och generiskt utbyte — 100 % offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Högkostnadsskydd för läkemedel 2026 (SE)">
+  <meta property="og:description" content="Exakt BigInt-kalkylator för svenskt högkostnadsskydd för receptbelagda läkemedel 2026 (tak 3 800 kr, nya rabattstegen 25 % / 75 % / 90 % / frikort) helt offline.">
+  <title>Högkostnadsskydd för läkemedel 2026</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="SE">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-3Z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+          <strong id="appTitle" data-text="appTitle">Högkostnadsskydd för läkemedel</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">SE · 2026 Lag (2002:160)</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="Switch language" data-text="langToggleLabel">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Share app link">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; settings" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Obs: Giltighetsperioden för 2026 (2026-01-01–2026-12-31, tak 3 800 kr) löper ut eller har passerat. Från 2027-01-01 höjs taket till 3 850 kr (Förordning 2026:1779).</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Sparade uppgifter var oläsbara eller från en nyare version. Standardvärden används.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Återställ lagring</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Oväntat fel. Återställ inmatningen eller ladda om sidan.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Återställ</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Sections">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Resultat</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Inmatning</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Trappa</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Att betala för detta inköp (totalt)</span>
+          <span id="statusPill" class="status-pill" data-status="info">Aktiv högkostnadstrappa</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">1 250,00 kr</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">Steg 2 · 25 % rabatt (75 % egenandel)</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barThisPayLabel">Detta köp (förmån)</span>
+            <div class="bar-track"><span id="barThisPayFill" class="bar-fill is-winner"></span></div>
+            <strong id="barThisPayVal" class="bar-val num accent-text" dir="ltr">1 250,00 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barSubsidyLabel">Statlig rabatt</span>
+            <div class="bar-track"><span id="barSubsidyFill" class="bar-fill is-net"></span></div>
+            <strong id="barSubsidyVal" class="bar-val num" dir="ltr">250,00 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCumPayLabel">Betalt i perioden</span>
+            <div class="bar-track"><span id="barCumPayFill" class="bar-fill is-info"></span></div>
+            <strong id="barCumPayVal" class="bar-val num" dir="ltr">2 750,00 kr</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barRemainLabel">Kvar till 3 800 kr</span>
+            <div class="bar-track"><span id="barRemainFill" class="bar-fill is-warn"></span></div>
+            <strong id="barRemainVal" class="bar-val num" dir="ltr">1 050,00 kr</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiEligiblePayLabel">Egenavgift (förmån)</span>
+            <strong id="eligiblePayOut" class="num accent-text" dir="ltr">1 250,00 kr</strong>
+            <small id="eligiblePaySub" class="cell-sub num" dir="ltr">Utanför skydd: 0,00 kr</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiSubsidyLabel">Rabatt på detta köp</span>
+            <strong id="subsidyOut" class="num accent-text" dir="ltr">250,00 kr</strong>
+            <small id="subsidySub" class="cell-sub num" dir="ltr">Förmånspris: 1 500,00 kr</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRemainPayLabel">Kvar till frikort (egenavgift)</span>
+            <strong id="remainPayOut" class="num" dir="ltr">1 050,00 kr</strong>
+            <small id="remainPaySub" class="cell-sub num" dir="ltr">Tak: 3 800,00 kr</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRemainGrossLabel">Kvar till frikort (brutto)</span>
+            <strong id="remainGrossOut" class="num" dir="ltr">4 116,72 kr</strong>
+            <small id="remainGrossSub" class="cell-sub num" dir="ltr">Gräns: 7 116,72 kr</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Högkostnadstrappan 2026 (5 § Lag 2002:160)</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Aktiv regel</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowPriorGrossLabel">Tidigare bruttosumma i perioden</td>
+                <td id="rowPriorGrossOut" class="num" dir="ltr">1 500,00 kr</td>
+              </tr>
+              <tr>
+                <td data-text="rowNewGrossLabel">Ny sammanlagd bruttosumma</td>
+                <td id="rowNewGrossOut" class="num" dir="ltr">3 000,00 kr</td>
+              </tr>
+              <tr>
+                <td data-text="rowCumPayLabel">Sammanlagd egenavgift (max 3 800 kr)</td>
+                <td id="rowCumPayOut" class="num" dir="ltr">2 750,00 kr</td>
+              </tr>
+              <tr>
+                <td data-text="rowExtraLabel">Utanför skyddet (mellanskillnad + ej förmån)</td>
+                <td id="rowExtraOut" class="num" dir="ltr">0,00 kr</td>
+              </tr>
+              <tr>
+                <td data-text="rowPeriodLabel">12-månadersperiod</td>
+                <td id="rowPeriodOut" class="num" dir="ltr">—</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Kopiera sammanfattning</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Exportera CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Skriv ut A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Dela</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Inkludera värden</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="card-head">
+          <strong data-text="inputsTitle">Kategori, inköpsbelopp &amp; utbyte på apotek</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Återställ</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Presets">
+          <button id="presetBand12Btn" type="button" class="chip-btn is-active" data-text="presetBand12">Steg 1→2 (25 %)</button>
+          <button id="presetBand34Btn" type="button" class="chip-btn" data-text="presetBand34">Steg 3→4 (90 %)</button>
+          <button id="presetFrikortBtn" type="button" class="chip-btn" data-text="presetFrikort">Frikort + utbyte</button>
+          <button id="presetChildBtn" type="button" class="chip-btn" data-text="presetChild">Barn &lt; 18 år</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="categoryLabel">Patient- / varukategori</span>
+            <select id="patientCategoryIn">
+              <option value="adult" data-text="catAdult">Vuxen ≥ 18 år (trappa 5 §)</option>
+              <option value="child_under_18" data-text="catChild18">Barn &lt; 18 år (0 kr, 19 §)</option>
+              <option value="contraceptive_under_21" data-text="catContra21">Preventivmedel &lt; 21 år (0 kr)</option>
+              <option value="free_consumables_18_3" data-text="catConsum183">Förbrukning 18 § 3 (0 kr)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="priorGrossLabel">Tidigare förmånsbrutto i perioden (kr)</span>
+            <input id="priorEligibleGrossIn" type="text" inputmode="decimal" autocomplete="off" value="1500.00">
+          </label>
+          <label class="field">
+            <span data-text="currentGrossLabel">Detta köp — förmånspris (kr)</span>
+            <input id="currentEligibleGrossIn" type="text" inputmode="decimal" autocomplete="off" value="1500.00">
+          </label>
+          <label class="field">
+            <span data-text="declinedDiffLabel">Mellanskillnad vid nekat generiskt utbyte (kr)</span>
+            <input id="declinedGenericDiffIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+          </label>
+          <label class="field">
+            <span data-text="nonBenefitLabel">Läkemedel utanför förmånen / 3:e alternativ (kr)</span>
+            <input id="nonBenefitDrugIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+          </label>
+          <label class="field span-2">
+            <span data-text="periodStartLabel">Startdatum 12-månadersperiod (valfritt, ÅÅÅÅ-MM-DD)</span>
+            <input id="periodStartDateIn" type="text" inputmode="numeric" autocomplete="off" placeholder="2026-01-15" value="">
+          </label>
+        </div>
+
+        <p class="legal-note" data-text="legalNote">Beräkning för 2026 enligt Lag (2002:160) 5 § (Lag 2025:578) och Förordning (2025:872) (PBB 59 200 kr → kostnadstak 3 800 kr). Trappa: 0 % / 25 % / 75 % / 90 % / 100 % rabatt. Gäller ej högkostnadsskydd för öppenvård (1 450 kr), övergångsperioder före 2025-07-01 eller 20 § livsmedel (&lt;16 år). Kontrollera exakt saldo i Läkemedelskollen.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Ångra</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Hjälp, officiella källor (SE 2026) &amp; integritet</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-body">
+      <section>
+        <h3 data-text="sourcesHeading">Officiella rättskällor 2026</h3>
+        <p data-text="sourcesBody">Lag (2002:160) om läkemedelsförmåner m.m. (5 § enligt Lag 2025:578: 0,06463 × PBB nedåt till 50 kr = 3 800 kr; multiplikatorer 0,52632 / 0,94383 / 1,39482 / 1,87282 → 0 % / 25 % / 75 % / 90 % / 100 % rabatt; 18 §, 19 §, 21 §, 21 a §); Förordning (2025:872) (2026 PBB 59 200 kr); Förordning (2002:687) (2 §, 11 § 90-dagars- och 2/3-regel med undantag vid särskilda skäl); E-hälsomyndigheten PRIS/HKDB &amp; TLV.</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Beräkningsmodell &amp; avgränsningar</h3>
+        <p data-text="assumptionsBody">Exakt BigInt-aritmetik i öre och tiondels öre med kumulativ half-up-avrundning som uppskattningsmodell (faktiskt apotekskvitto och kontant öresavrundning kan avvika marginellt). Vid blandad varukorg separeras 19 §-fria varor från förmånsbeloppet. Öppenvårdens högkostnadsskydd (1 450 kr) ingår inte.</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Spara inmatning lokalt på denna enhet (standard: av)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Spara lokalt</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Rensa sparade data</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Uppdateringar &amp; offline</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Uppdatera appen</button>
+        <p data-text="browserUpdates">Appen söker automatiskt efter uppdateringar när du är online.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="se-lakemedel-offline.html" data-text="downloadOffline">Ladda ner offline-HTML</a>
+        <p data-text="downloadHelp">Spara en fristående HTML-fil som fungerar helt offline.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=se-lakemedel" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>
