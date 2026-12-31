@@ -93,7 +93,8 @@ const messages = {
     browserUpdates: 'Appen söker automatiskt efter uppdateringar när du är online.',
     downloadOffline: 'Ladda ner offline-HTML',
     downloadHelp: 'Spara en fristående HTML-fil som fungerar helt offline.',
-    fixedVersion: 'Fristående offline-version — inga nätverksanrop.'
+    fixedVersion: 'Fristående offline-version — inga nätverksanrop.',
+    author: "TaiOne låter som Taiwan. Om de här små verktygen gör din vardag lite enklare hoppas jag att de för Taiwan lite närmare ditt hjärta."
   },
   en: {
     appTitle: 'Sweden Prescription Drug Cap (Högkostnadsskydd)',
@@ -186,7 +187,8 @@ const messages = {
     browserUpdates: 'The app checks for updates automatically when online.',
     downloadOffline: 'Download offline HTML',
     downloadHelp: 'Save a single self-contained HTML file that works completely offline.',
-    fixedVersion: 'Standalone offline edition — zero network calls.'
+    fixedVersion: 'Standalone offline edition — zero network calls.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 
